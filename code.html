@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Nodal Officer Lookup - Indian Cyber Theme</title>
+  <style>
+    /* Google Fonts for a modern look */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto&display=swap');
+
+    /* Root and color variables for theme */
+    :root {
+      --bg-dark: #0b0f21;
+      /* deep navy black */
+      --primary-blue: #0077ff;
+      /* bright blue */
+      --primary-blue-light: #3399ff;
+      --accent-cyan: #00ffff;
+      --text-light: #e0e6f8;
+      --text-muted: #7081a2;
+      --error-red: #ff5555;
+      --card-bg: rgba(0, 119, 255, 0.1);
+      /* --input-bg: #151b3d; */
+      --input-border: #3399ff;
+      --button-bg: #a5adb5;
+      --button-hover: #005bbf;
+      --shadow-glow: 0 0 8px var(--primary-blue);
+      --fade-gradient: linear-gradient(135deg, #0077ff, #00cfff);
+    }
+
+    /* Global reset and styling */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      font-family: 'Roboto', sans-serif;
+      color: var(--text-light);
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image: url(logo.jpg);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size:contain;
+      height: 100%;
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      background: var(--fade-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 6px var(--accent-cyan),
+        0 0 10px var(--primary-blue-light);
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      display: block;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      border: 2px solid var(--input-border);
+      background-color: var(--input-bg);
+      color: var(--text-light);
+      outline: none;
+      transition: box-shadow 0.3s ease;
+      font-family: 'Roboto', sans-serif;
+      box-shadow: inset 0 0 5px #004a99;
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 14px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-light);
+      background-color: var(--button-bg);
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Orbitron', sans-serif;
+      opacity: 50%;
+    }
+
+    button:hover:not([disabled]) {
+      background-color: var(--button-hover);
+      box-shadow:
+        0 0 15px var(--accent-cyan),
+        0 0 30px var(--primary-blue-light);
+    }
+
+    button:disabled {
+      background-color: #334466;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .result,
+    .error {
+      margin-top: 30px;
+      border-radius: 12px;
+      padding: 20px 25px;
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+      user-select: text;
+      max-width: 480px;
+      width: 100%;
+      box-shadow:
+        0 0 12px rgba(0, 119, 255, 0.5);
+    }
+
+    .result {
+      background: var(--card-bg);
+      border: 1.5px solid var(--primary-blue-light);
+      color: var(--text-light);
+      display: none;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .result p {
+      margin: 12px 0;
+      white-space: pre-line;
+    }
+
+    .error {
+      background-color: #330000;
+      border: 1.5px solid var(--error-red);
+      color: var(--error-red);
+      display: none;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      user-select: none;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      button {
+        font-size: 1rem;
+      }
+
+      .result,
+      .error {
+        font-size: 1rem;
+        padding: 15px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Nodal Officer Data Lookup</h2>
+
+  <label for="companyName">Enter Company Name:</label>
+  <input type="text" id="companyName" placeholder="Type company name..." autocomplete="off" spellcheck="false" />
+
+  <button id="searchBtn" disabled>Loading data...</button>
+
+  <div id="resultDiv" class="result"></div>
+  <div id="errorDiv" class="error"></div>
+
+  <!-- SheetJS library for Excel parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    const EXCEL_FILE_PATH = "Nodal_Officer_Data_Top_Companies.xlsx"; // Your Excel file in same folder
+
+    let nodalOfficerData = [];
+
+    const companyInput = document.getElementById('companyName');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultDiv = document.getElementById('resultDiv');
+    const errorDiv = document.getElementById('errorDiv');
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text.replace(/[&<>"']/g, (m) => {
+        switch (m) {
+          case '&': return '&amp;';
+          case '<': return '&lt;';
+          case '>': return '&gt;';
+          case '"': return '&quot;';
+          case "'": return '&#39;';
+          default: return m;
+        }
+      });
+    }
+
+    async function loadExcel() {
+      try {
+        const response = await fetch(EXCEL_FILE_PATH);
+        if (!response.ok) throw new Error('Excel file not found. Make sure it is in the same folder as your index.html');
+
+        const arrayBuffer = await response.arrayBuffer();
+        const data = new Uint8Array(arrayBuffer);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[firstSheet];
+        nodalOfficerData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+        searchBtn.disabled = false;
+        searchBtn.textContent = "Search";
+      } catch (err) {
+        errorDiv.textContent = "Error loading Excel file: " + err.message;
+        errorDiv.style.display = "block";
+        searchBtn.disabled = true;
+        searchBtn.textContent = "Cannot Search";
+        console.error(err);
+      }
+    }
+
+    function searchData() {
+      const companyName = companyInput.value.trim().toLowerCase();
+      resultDiv.style.backgroundColor = 'Black';
+      errorDiv.style.display = 'none';
+      resultDiv.innerHTML = '';
+      errorDiv.textContent = '';
+
+      if (!companyName) {
+        errorDiv.textContent = "Please enter a company name.";
+        errorDiv.style.display = 'block';
+        return;
+      }
+
+      // Search first column (company), ignore header row if present
+      const match = nodalOfficerData.find(
+        row => row[0] && typeof row[0] === 'string' && row[0].toLowerCase() === companyName
+      );
+
+      if (match) {
+        resultDiv.innerHTML = `
+          <p><strong>Nodal Officer Name:</strong> ${escapeHtml(match[1])}</p>
+          <p><strong>Address:</strong> ${escapeHtml(match[2])}</p>
+          <p><strong>Email:</strong> ${escapeHtml(match[3])}</p>
+        `;
+        resultDiv.style.display = 'block';
+      } else {
+        errorDiv.textContent = "No matching record found.";
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    searchBtn.addEventListener('click', searchData);
+    companyInput.addEventListener('keydown', e => {
+      if (e.key === "Enter") searchData();
+    });
+
+    loadExcel();
+  </script>
+
+</body>
+
+</html>
